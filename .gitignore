@@ -1,5 +1,7 @@
 # regenerable / large
 data/db/*.db
+# raw FAO bulk CSVs: public, regenerable input (see data/README.md)
+data/raw/*.csv
 __pycache__/
 *.pyc
 
