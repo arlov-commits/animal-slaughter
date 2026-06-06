@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Toll — Animals Slaughtered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c0e; --bg2:#12161a; --ink:#e8e4da; --muted:#7d8590;
+    --accent:#c14a3d; --accent2:#d9a441; --line:#23292f;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--serif);min-height:100%}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(193,74,61,.10), transparent 60%),
+      radial-gradient(900px 500px at 50% 120%, rgba(217,164,65,.05), transparent 60%),
+      var(--bg);
+    padding:clamp(20px,5vw,64px) clamp(16px,4vw,48px) 80px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:40px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  h1{font-weight:500;font-size:clamp(34px,6vw,58px);line-height:1.02;margin:14px 0 8px;letter-spacing:.01em}
+  h1 em{font-style:italic;color:var(--accent2)}
+  .sub{color:var(--muted);font-size:clamp(15px,2.2vw,19px);font-style:italic}
+
+  .counter{text-align:center;margin:48px 0 12px}
+  .count-label{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .count{
+    font-family:var(--mono);font-weight:600;
+    font-size:clamp(40px,11vw,104px);line-height:1;letter-spacing:-.02em;
+    color:var(--ink);text-shadow:0 0 40px rgba(193,74,61,.25);
+    font-variant-numeric:tabular-nums;
+  }
+  .count .unit{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.4vw,20px);
+    color:var(--muted);margin-top:14px;letter-spacing:.02em;text-shadow:none}
+
+  .controls{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:30px 0 8px}
+  button{
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    background:transparent;color:var(--ink);border:1px solid var(--line);
+    padding:13px 26px;border-radius:2px;cursor:pointer;transition:.18s;
+  }
+  button:hover{border-color:var(--accent);color:#fff}
+  button.primary{border-color:var(--accent);background:rgba(193,74,61,.12)}
+  button.primary:hover{background:rgba(193,74,61,.22)}
+  .reset{color:var(--muted)}
+
+  .rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:42px 0}
+  .rate{background:var(--bg2);padding:20px 14px;text-align:center}
+  .rate .n{font-family:var(--mono);font-weight:500;font-size:clamp(16px,2.6vw,22px);color:var(--accent2);font-variant-numeric:tabular-nums}
+  .rate .l{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+  .breakdown{margin-top:36px}
+  .breakdown h2{font-weight:500;font-size:22px;font-style:italic;color:var(--ink);margin-bottom:6px;text-align:center}
+  .bd-sub{text-align:center;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:24px}
+  .bar{display:flex;align-items:center;gap:14px;margin:9px 0}
+  .bar .name{flex:0 0 130px;text-align:right;font-size:17px;color:var(--ink)}
+  .bar .track{flex:1;height:22px;background:var(--bg2);border-radius:2px;overflow:hidden;position:relative}
+  .bar .fill{height:100%;background:linear-gradient(90deg,var(--accent),#9c3a30);border-radius:2px;transition:width .6s ease}
+  .bar.other .fill{background:linear-gradient(90deg,#4a5159,#363c42)}
+  .bar .pct{flex:0 0 96px;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .yearrow{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px 0 0;flex-wrap:wrap}
+  .yearrow label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  input[type=range]{accent-color:var(--accent);width:min(360px,70vw)}
+  .yearval{font-family:var(--mono);color:var(--accent2);font-size:14px;min-width:120px}
+
+  footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);text-align:center;
+    color:var(--muted);font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.04em}
+  footer .em{color:#9aa3ad}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">A Standing Count</div>
+    <h1>The <em>Toll</em></h1>
+    <p class="sub">Land animals raised and slaughtered for food, by the world, by the second.</p>
+  </header>
+
+  <section class="counter">
+    <div class="count-label" id="modeLabel">Since you opened this page</div>
+    <div class="count"><span id="bigNum">0</span><span class="unit" id="bigUnit">individual lives</span></div>
+    <div class="controls">
+      <button class="primary" id="toggleBtn">Start the count</button>
+      <button class="reset" id="resetBtn">Reset</button>
+    </div>
+  </section>
+
+  <section class="rates" id="rates"></section>
+
+  <section class="breakdown">
+    <h2 id="bdTitle">Who is counted</h2>
+    <div class="bd-sub" id="bdSub">share of the total · 3-year average</div>
+    <div id="bars"></div>
+  </section>
+
+  <section class="yearrow">
+    <label>Rate basis</label>
+    <input type="range" id="yearSlider" min="0" max="0" value="0">
+    <span class="yearval" id="yearVal">3-yr average</span>
+  </section>
+
+  <footer>
+    <div class="em">Source: <span id="srcName">FAOSTAT Production: Crops &amp; Livestock</span> · element “Producing Animals / Slaughtered”.</div>
+    <div>Counts are unit-normalized to individuals; co-products (hides, fat, offal) are excluded so no animal is counted twice.</div>
+    <div>Aquatic animals are not yet included — their numbers, counted by weight rather than head, are larger still.</div>
+  </footer>
+</div>
+
+<!-- Real data: generated by gen_clock_data.py. Loads if present. -->
+<script src="clock_data.js"></script>
+
+<!-- ============================================================
+     SAMPLE FALLBACK ONLY. If clock_data.js loaded above, the real
+     window.CLOCK_DATA is already set and this block is ignored
+     (note the `|| {…}` guard). If the js file is missing, this
+     sample keeps the page working standalone.
+     ============================================================ -->
+<script>
+window.CLOCK_DATA = window.CLOCK_DATA || {
+  years: [2021,2022,2023],
+  source: "FAOSTAT Production: Crops & Livestock (sample data)",
+  species: [
+    {name:"Chickens", klass:"bird",   realm:"land", group:"terrestrial_bird",   values:[86000000000,87200000000,88811880000]},
+    {name:"Ducks",    klass:"bird",   realm:"land", group:"terrestrial_bird",   values:[7300000000,7480000000,7641165000]},
+    {name:"Pigs",     klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[2200000000,2220000000,2248966438]},
+    {name:"Geese",    klass:"bird",   realm:"land", group:"terrestrial_bird",   values:[1490000000,1510000000,1537313000]},
+    {name:"Sheep",    klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[895000000,908000000,920688522]},
+    {name:"Rabbits & hares", klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[870000000,880000000,889796000]},
+    {name:"Goats",    klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[700000000,710000000,719089853]},
+    {name:"Turkeys",  klass:"bird",   realm:"land", group:"terrestrial_bird",   values:[505000000,512000000,518804000]},
+    {name:"Cattle",   klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[335000000,339000000,343410026]},
+    {name:"Other rodents", klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[66000000,68000000,69365000]},
+    {name:"Pigeons & other birds", klass:"bird", realm:"land", group:"terrestrial_bird", values:[48000000,49000000,50010000]},
+    {name:"Buffalo",  klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[32000000,33000000,33632899]},
+    {name:"Horses",   klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[5300000,5400000,5484327]},
+    {name:"Camels",   klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[3100000,3200000,3295106]},
+    {name:"Asses",    klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[1500000,1530000,1557444]},
+    {name:"Mules",    klass:"mammal", realm:"land", group:"terrestrial_mammal", values:[160000,164000,168414]}
+  ]
+};
+</script>
+
+<script>
+(function(){
+  const D = window.CLOCK_DATA;
+  const SECONDS_PER_YEAR = 31557600; // 365.25 days
+  const $ = s => document.querySelector(s);
+
+  // ---- rate basis: -1 = 3yr avg, else index into D.years ----
+  let basisIndex = -1;
+
+  function annualFor(sp){
+    if(basisIndex === -1){
+      const v = sp.values.filter(x => x != null);
+      const last3 = v.slice(-3);
+      return last3.length ? last3.reduce((a,b)=>a+b,0)/last3.length : 0;
+    }
+    return sp.values[basisIndex] || 0;
+  }
+  function totalAnnual(){ return D.species.reduce((s,sp)=>s+annualFor(sp),0); }
+  function perSecond(){ return totalAnnual()/SECONDS_PER_YEAR; }
+
+  // ---- formatting ----
+  const fmt = n => Math.floor(n).toLocaleString('en-US');
+  const fmtBig = n => {
+    if(n>=1e9) return (n/1e9).toFixed(2)+' billion';
+    if(n>=1e6) return (n/1e6).toFixed(1)+' million';
+    return fmt(n);
+  };
+
+  // ---- rate cards ----
+  function renderRates(){
+    const yr = totalAnnual();
+    const cards = [
+      ['per year', fmtBig(yr)],
+      ['per day', fmt(yr/365.25)],
+      ['per hour', fmt(yr/365.25/24)],
+      ['per minute', fmt(yr/365.25/24/60)],
+      ['per second', fmt(yr/SECONDS_PER_YEAR)],
+    ];
+    $('#rates').innerHTML = cards.map(([l,n])=>
+      `<div class="rate"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  }
+
+  // ---- breakdown bars (always 100%, small ones rolled into "All others") ----
+  function renderBars(){
+    const tot = totalAnnual();
+    const rows = D.species.map(sp=>({name:sp.name, v:annualFor(sp)}))
+                          .sort((a,b)=>b.v-a.v);
+    const shown=[]; let other=0;
+    rows.forEach(r=>{ if(r.v/tot >= 0.005) shown.push(r); else other+=r.v; });
+    if(other>0) shown.push({name:'All others', v:other, other:true});
+    const max = shown[0].v;
+    $('#bars').innerHTML = shown.map(r=>{
+      const pct = (r.v/tot*100);
+      const w = (r.v/max*100);
+      return `<div class="bar ${r.other?'other':''}">
+        <div class="name">${r.name}</div>
+        <div class="track"><div class="fill" style="width:${w}%"></div></div>
+        <div class="pct">${pct<0.1?pct.toFixed(2):pct.toFixed(1)}% · ${fmtBig(r.v)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // ---- live counter ----
+  let running=false, startTs=null, raf=null;
+  function frame(ts){
+    if(startTs==null) startTs=ts;
+    const elapsedSec=(ts-startTs)/1000;
+    $('#bigNum').textContent = fmt(elapsedSec*perSecond());
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    running=true; startTs=null;
+    $('#toggleBtn').textContent='Pause'; $('#toggleBtn').classList.remove('primary');
+    $('#modeLabel').textContent='Slaughtered while this page has been open';
+    raf=requestAnimationFrame(frame);
+  }
+  function pause(){
+    running=false; cancelAnimationFrame(raf);
+    $('#toggleBtn').textContent='Resume'; $('#toggleBtn').classList.add('primary');
+  }
+  function reset(){
+    running=false; cancelAnimationFrame(raf); startTs=null;
+    $('#bigNum').textContent='0';
+    $('#toggleBtn').textContent='Start the count'; $('#toggleBtn').classList.add('primary');
+    $('#modeLabel').textContent='Since you opened this page';
+  }
+
+  $('#toggleBtn').addEventListener('click',()=> running?pause():start());
+  $('#resetBtn').addEventListener('click', reset);
+
+  // ---- year slider (modular rate basis) ----
+  const slider=$('#yearSlider'), yv=$('#yearVal');
+  slider.min=0; slider.max=D.years.length; slider.value=D.years.length; // last position = avg
+  function syncBasis(){
+    const idx=+slider.value;
+    if(idx===D.years.length){ basisIndex=-1; yv.textContent='3-yr average'; $('#bdSub').textContent='share of the total · 3-year average'; }
+    else { basisIndex=idx; yv.textContent=D.years[idx]; $('#bdSub').textContent='share of the total · '+D.years[idx]; }
+    renderRates(); renderBars();
+  }
+  slider.addEventListener('input', syncBasis);
+
+  // init
+  $('#srcName').textContent = D.source || 'FAOSTAT';
+  renderRates(); renderBars();
+})();
+</script>
+</body>
+</html>

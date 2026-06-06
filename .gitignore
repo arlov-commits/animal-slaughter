@@ -1,0 +1,10 @@
+# regenerable / large
+data/db/*.db
+__pycache__/
+*.pyc
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+bak/

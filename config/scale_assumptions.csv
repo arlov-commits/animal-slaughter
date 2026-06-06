@@ -1,0 +1,23 @@
+﻿key,category,value,unit,applies_to,source,notes
+seconds_per_year,time,31557600.0,seconds,all,definition,365.25 days
+football_field_length,distance,105.0,meters,all,FIFA pitch standard,Length of a regulation football/soccer pitch
+football_field_area,area,7140.0,square_meters,all,FIFA pitch standard,105m x 68m
+earth_moon_distance,distance,384400000.0,meters,all,NASA mean,Mean Earth-Moon distance
+earth_circumference,distance,40075000.0,meters,all,WGS84 equator,Equatorial circumference
+atoms_observable_universe,count,1e+80,atoms,all,physics estimate,Order-of-magnitude estimate 10^78-10^82
+stars_milky_way,count,100000000000.0,stars,all,astronomy estimate,~100-400 billion
+grains_sand_earth,count,7.5e+18,grains,all,common estimate,Often-cited estimate of sand grains on Earth
+body_length_chicken,length,0.4,meters,chicken,typical broiler,Beak to tail approx
+body_length_pig,length,1.5,meters,pig,typical market hog,Snout to tail approx
+body_length_cattle,length,2.4,meters,cattle,typical adult,Nose to tail approx
+body_length_sheep,length,1.2,meters,sheep,typical adult,
+body_length_goat,length,1.2,meters,goat,typical adult,
+body_length_duck,length,0.55,meters,duck,typical adult,
+body_length_turkey,length,0.9,meters,turkey,typical adult,
+body_length_buffalo,length,2.8,meters,buffalo,typical adult,
+body_height_chicken,height,0.25,meters,chicken,standing/lying stack height,For piling calculations
+body_height_pig,height,0.65,meters,pig,shoulder height approx,
+body_height_cattle,height,1.45,meters,cattle,shoulder height approx,
+carcass_weight_chicken,weight,1.7,kg,chicken,FAO-typical dressed,Approx; refine from Yield/Carcass Weight element
+carcass_weight_pig,weight,80.0,kg,pig,FAO-typical dressed,
+carcass_weight_cattle,weight,230.0,kg,cattle,FAO-typical dressed,

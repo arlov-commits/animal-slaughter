@@ -1,0 +1,40 @@
+﻿fao_item,species,common_name,class,realm,sentience_group,unit_multiplier,is_primary,notes
+"Meat of chickens, fresh or chilled",chicken,Chickens,bird,land,terrestrial_bird,1000,1,Primary count for chickens
+"Meat, Poultry",poultry_aggregate,Poultry (aggregate),bird,land,terrestrial_bird,1000,0,FAO roll-up of poultry; exclude to avoid double count with individual birds
+"Meat of pig with the bone, fresh or chilled",pig,Pigs,mammal,land,terrestrial_mammal,1,1,Primary count for pigs
+Fat of pigs,pig,Pigs,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered pig
+"Edible offal of pigs, fresh, chilled or frozen",pig,Pigs,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered pig
+"Meat of cattle with the bone, fresh or chilled",cattle,Cattle,mammal,land,terrestrial_mammal,1,1,Primary count for cattle
+"Beef and Buffalo Meat, primary",cattle_buffalo_aggregate,Beef & Buffalo (aggregate),mammal,land,terrestrial_mammal,1,0,FAO roll-up; exclude to avoid double count with cattle+buffalo
+Raw hides and skins of cattle,cattle,Cattle,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered cattle
+"Edible offal of cattle, fresh, chilled or frozen",cattle,Cattle,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered cattle
+"Cattle fat, unrendered",cattle,Cattle,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered cattle
+"Meat of sheep, fresh or chilled",sheep,Sheep,mammal,land,terrestrial_mammal,1,1,Primary count for sheep
+Sheep and Goat Meat,sheep_goat_aggregate,Sheep & Goat (aggregate),mammal,land,terrestrial_mammal,1,0,FAO roll-up; exclude to avoid double count with sheep+goat
+"Sheep fat, unrendered",sheep,Sheep,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered sheep
+Raw hides and skins of sheep or lambs,sheep,Sheep,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered sheep
+"Edible offal of sheep, fresh, chilled or frozen",sheep,Sheep,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered sheep
+"Meat of goat, fresh or chilled",goat,Goats,mammal,land,terrestrial_mammal,1,1,Primary count for goats
+"Goat fat, unrendered",goat,Goats,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered goat
+Raw hides and skins of goats or kids,goat,Goats,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered goat
+"Edible offal of goat, fresh, chilled or frozen",goat,Goats,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered goat
+"Meat of buffalo, fresh or chilled",buffalo,Buffalo,mammal,land,terrestrial_mammal,1,1,Primary count for buffalo
+Raw hides and skins of buffaloes,buffalo,Buffalo,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered buffalo
+"Edible offal of buffalo, fresh, chilled or frozen",buffalo,Buffalo,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered buffalo
+"Buffalo fat, unrendered",buffalo,Buffalo,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered buffalo
+"Meat of ducks, fresh or chilled",duck,Ducks,bird,land,terrestrial_bird,1000,1,Primary count for ducks
+"Meat of geese, fresh or chilled",goose,Geese,bird,land,terrestrial_bird,1000,1,Primary count for geese
+"Meat of turkeys, fresh or chilled",turkey,Turkeys,bird,land,terrestrial_bird,1000,1,Primary count for turkeys
+"Meat of rabbits and hares, fresh or chilled",rabbit,Rabbits & hares,mammal,land,terrestrial_mammal,1000,1,Primary count for rabbits/hares
+"Meat of pigeons and other birds n.e.c., fresh, chilled or frozen",pigeon_other_bird,Pigeons & other birds,bird,land,terrestrial_bird,1000,1,Primary count for pigeons/other birds
+"Horse meat, fresh or chilled",horse,Horses,mammal,land,terrestrial_mammal,1,1,Primary count for horses
+"Edible offals of horses and other equines, fresh, chilled or frozen",horse,Horses,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered horse
+"Meat of camels, fresh or chilled",camel,Camels,mammal,land,terrestrial_mammal,1,1,Primary count for camels
+Fat of camels,camel,Camels,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered camel
+"Edible offals of camels and other camelids, fresh, chilled or frozen",camel,Camels,mammal,land,terrestrial_mammal,1,0,Co-product of slaughtered camel
+"Meat of other domestic camelids, fresh or chilled",other_camelid,Other camelids,mammal,land,terrestrial_mammal,1,1,Primary count for other camelids
+"Meat of asses, fresh or chilled",ass,Asses,mammal,land,terrestrial_mammal,1,1,Primary count for asses
+"Meat of mules, fresh or chilled",mule,Mules,mammal,land,terrestrial_mammal,1,1,Primary count for mules
+"Meat of other domestic rodents, fresh or chilled",other_rodent,Other domestic rodents,mammal,land,terrestrial_mammal,1000,1,Primary count for other domestic rodents
+"Other meat of mammals, fresh or chilled",other_mammal,Other mammals,mammal,land,terrestrial_mammal,1,1,Primary count; sparse (1990-2017)
+"Game meat, fresh, chilled or frozen",game,Game,mammal,land,terrestrial_mammal,1,1,Primary count; sparse (1991-2017)
