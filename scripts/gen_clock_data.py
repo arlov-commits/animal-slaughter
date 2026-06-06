@@ -12,7 +12,7 @@ Modularity: emits EVERY primary species x EVERY year (unit-normalized), plus
 strata fields (class/realm/group). The HTML computes any rate (3-yr avg, single
 year, trends, group-bys) from this one blob -- no re-query needed.
 """
-import sqlite3, json, os, pandas as pd
+import sqlite3, json, os, sys, pandas as pd
 
 # ---- paths (relative to project root; assumes this file is in scripts/) ----
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +20,10 @@ ROOT = os.path.dirname(HERE)
 DB_PATH   = os.path.join(ROOT, "data", "db", "fao_production.db")
 SPMAP     = os.path.join(ROOT, "config", "species_map.csv")
 OUT_JS    = os.path.join(ROOT, "src", "views", "clock_data.js")
+
+# ---- year-completeness control lives in src/config.py (single source of truth) ----
+sys.path.insert(0, ROOT)
+from src.config import LATEST_COMPLETE_YEAR, EXCLUDE_YEARS
 
 SLAUGHTER_ELEMENT = "Producing Animals/Slaughtered"
 
@@ -45,27 +49,17 @@ def main():
                            'sentience_group','unit_multiplier']], on='fao_item')
     df['individuals'] = df.value * df.unit_multiplier
 
-    years = sorted(int(y) for y in df.year.unique())
+    # --- exclude incomplete / explicitly-dropped years (EXPLICIT, no heuristics) ---
+    # FAO's most recent year(s) are typically partial and read low. Year
+    # completeness is controlled in src/config.py: keep only years
+    # <= LATEST_COMPLETE_YEAR and not in EXCLUDE_YEARS.
+    excluded = sorted(int(y) for y in df.year.unique()
+                      if y > LATEST_COMPLETE_YEAR or y in EXCLUDE_YEARS)
+    if excluded:
+        df = df[(df.year <= LATEST_COMPLETE_YEAR) & (~df.year.isin(EXCLUDE_YEARS))]
+        print(f"  excluded years (config): {excluded}")
 
-    # --- drop trailing incomplete year(s) ---
-    # FAO's most recent year is often partial (countries report late), which shows
-    # up as a sharp drop in the world total. Heuristic: trim the final year if its
-    # total is more than INCOMPLETE_DROP below the previous year. Repeats so multiple
-    # partial tail years are removed. Auto-corrects in future years once data fills in.
-    INCOMPLETE_DROP = 0.08  # 8%
-    def world_total(y):
-        return df.loc[df.year == y, 'individuals'].sum()
-    trimmed = []
-    while len(years) >= 2:
-        last, prev = years[-1], years[-2]
-        if world_total(last) < world_total(prev) * (1 - INCOMPLETE_DROP):
-            trimmed.append(last)
-            years = years[:-1]
-        else:
-            break
-    if trimmed:
-        df = df[df.year.isin(years)]
-        print(f"  trimmed incomplete trailing year(s): {trimmed}")
+    years = sorted(int(y) for y in df.year.unique())
 
     species = []
     for name, g in df.groupby('common_name'):
