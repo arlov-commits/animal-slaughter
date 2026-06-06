@@ -14,7 +14,7 @@ What it does:
   5. Joins flag -> human-readable flag_desc from the Flags lookup.
   6. Loads the 4 metadata CSVs as lookup tables and builds indexes.
 
-Edit the paths in CONFIG, then run:  python build_db.py
+Place the FAO CSVs in data/raw/ (see data/README.md), then run:  python scripts/build_db.py
 """
 
 import pandas as pd
@@ -22,15 +22,19 @@ import sqlite3
 import os
 
 # ============================ CONFIG ============================
-DATA_DIR = r"C:\Users\arteu\Documents\Animal Slaughter\working files"
-MAIN_CSV = os.path.join(DATA_DIR, "Production_Crops_Livestock_E_All_Data.csv")   # FLAGGED file
-DB_PATH  = os.path.join(DATA_DIR, "fao_production.db")
+# Paths resolve relative to the repo root (this file lives in scripts/), so the
+# build works on any machine once the CSVs are placed in data/raw/ (see
+# data/README.md). The DB lands in data/db/ (gitignored, created on demand).
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+RAW_DIR  = os.path.join(ROOT, "data", "raw")
+DB_PATH  = os.path.join(ROOT, "data", "db", "fao_production.db")
 
-META_DIR  = DATA_DIR
-ELEMENTS  = os.path.join(META_DIR, "Production_Crops_Livestock_E_Elements.csv")
-FLAGS     = os.path.join(META_DIR, "Production_Crops_Livestock_E_Flags.csv")
-ITEMCODES = os.path.join(META_DIR, "Production_Crops_Livestock_E_ItemCodes.csv")
-AREACODES = os.path.join(META_DIR, "Production_Crops_Livestock_E_AreaCodes.csv")
+MAIN_CSV  = os.path.join(RAW_DIR, "Production_Crops_Livestock_E_All_Data.csv")   # FLAGGED file
+ELEMENTS  = os.path.join(RAW_DIR, "Production_Crops_Livestock_E_Elements.csv")
+FLAGS     = os.path.join(RAW_DIR, "Production_Crops_Livestock_E_Flags.csv")
+ITEMCODES = os.path.join(RAW_DIR, "Production_Crops_Livestock_E_ItemCodes.csv")
+AREACODES = os.path.join(RAW_DIR, "Production_Crops_Livestock_E_AreaCodes.csv")
 
 ENCODING  = "latin-1"
 CHUNKSIZE = 20_000
@@ -94,6 +98,7 @@ def load_lookup(con, path, table):
 
 
 def main():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)   # data/db/ is gitignored
     if os.path.exists(DB_PATH):
         os.remove(DB_PATH)
     con = sqlite3.connect(DB_PATH)
